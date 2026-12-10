@@ -74,7 +74,7 @@ public class PluginManagerImpl implements PluginManager {
             PluginInfo pluginInfo = loaderMap.get(pluginName).getPluginClassLoader().getPluginInfo();
             if (pluginInfo.dependencies.isEmpty()) {
                 pluginLoadIndex.remove(pluginName);
-                pluginLoadIndex.addFirst(pluginName);
+                pluginLoadIndex.add(0, pluginName);
             } else {
                 List<String> checkList = pluginInfo.dependencies;
                 if (pluginLoadIndex.size() > 1) {
