@@ -1,6 +1,7 @@
 package org.moxqeon.app.api.plugin;
 
 import com.google.gson.JsonObject;
+import manifold.ext.props.rt.api.var;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 
