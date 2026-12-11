@@ -48,54 +48,36 @@ public abstract class JavaPlugin implements Plugin {
         this.configFile = FileUtil.subFile(dataFolder, "config.json");
     }
 
-    @Override
-    public boolean getEnabled() {
+    @Override public boolean isEnabled() {
         return enabled;
     }
 
-    @Override
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-    }
-
-    @Override
-    @NotNull
-    public String getName() {
+    @Override @NotNull public String getName() {
         return name;
     }
 
-    @Override
-    @NotNull
-    public String getVersion() {
+    @Override @NotNull public String getVersion() {
         return version;
     }
 
-    @Override
-    @NotNull
-    public Logger getLogger() {
+    @Override @NotNull public Logger getLogger() {
         return logger;
     }
 
-    @Override
-    @NotNull
-    public File getDataFolder() {
+    @Override @NotNull public File getDataFolder() {
         return dataFolder;
     }
 
-    @Override
-    @NotNull
-    public JsonObject getConfig() {
+    @Override @NotNull public JsonObject getConfig() {
         if (config.isEmpty()) return loadConfig();
         return config;
     }
 
-    @Override
-    public void saveDefaultConfig() {
+    @Override public void saveDefaultConfig() {
         if (!configFile.exists()) {
             App.LOGGER.debug("正在尝试保存默认配置文件");
             App.LOGGER.debug("未找到配置文件，正在保存配置文件");
-            IOResult ioResult =
-                    FileUtil.writeResource(configFile, getClass().getClassLoader(), "config.json", StandardCharsets.UTF_8);
+            IOResult ioResult = FileUtil.writeResource(configFile, getClass().getClassLoader(), "config.json", StandardCharsets.UTF_8);
             if (ioResult.getException() != null) {
                 IOException e = ioResult.getException();
                 App.LOGGER.error(e.getClass().getSimpleName(), e);
@@ -103,9 +85,7 @@ public abstract class JavaPlugin implements Plugin {
         }
     }
 
-    @Override
-    @NotNull
-    public JsonObject loadConfig() {
+    @Override @NotNull public JsonObject loadConfig() {
         logger.debug("正在加载配置文件");
         saveDefaultConfig();
         logger.debug("正在读取配置文件");
@@ -118,38 +98,32 @@ public abstract class JavaPlugin implements Plugin {
         }
     }
 
-    @Override
-    public void saveConfig() {
+    @Override public void saveConfig() {
         FileUtil.write(configFile, JsonUtil.toPrettyString(config), StandardCharsets.UTF_8);
     }
 
-    @Override
-    public void enable() {
+    @Override public void enable() {
         if (enabled) return;
-        App.LOGGER.info("正在加载插件: " + name + "-" + version);
+        App.LOGGER.info("正在加载插件: {}-{}", name, version);
         enabled = true;
         if (!dataFolder.exists()) FileUtil.createDir(dataFolder);
         loadConfig();
         onEnable();
     }
 
-    @Override
-    public void disable() {
+    @Override public void disable() {
         if (!enabled) return;
-        App.LOGGER.info("正在卸载插件: " + name + "-" + version);
+        App.LOGGER.info("正在卸载插件: {}-{}", name, version);
         enabled = false;
         saveConfig();
         onDisable();
     }
 
-    @Override
-    @NotNull
-    public Timer getTimer() {
+    @Override @NotNull public Timer getTimer() {
         return timer;
     }
 
-    @Override
-    public void restartTimer() {
+    @Override public void restartTimer() {
         timer.cancel();
         timer = new Timer();
     }

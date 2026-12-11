@@ -1,6 +1,7 @@
 package org.moxqeon.app.api.plugin;
 
 import com.google.gson.JsonObject;
+import manifold.ext.props.rt.api.var;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 
@@ -14,10 +15,7 @@ import java.util.Timer;
  * 默认实现参见 {@code JavaPlugin}。
  */
 public interface Plugin {
-
-    boolean getEnabled();
-
-    void setEnabled(boolean enabled);
+    boolean isEnabled();
 
     @NotNull
     String getName();
