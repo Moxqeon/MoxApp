@@ -14,10 +14,7 @@ import java.util.Timer;
  * 默认实现参见 {@code JavaPlugin}。
  */
 public interface Plugin {
-
-    boolean getEnabled();
-
-    void setEnabled(boolean enabled);
+    boolean isEnabled();
 
     @NotNull
     String getName();
