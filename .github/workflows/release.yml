@@ -3,11 +3,11 @@ name: Build and Release
 on:
   push:
     tags:
-      - 'v*' # 当推送 v 开头的标签时触发
-  workflow_dispatch: # 也允许手动在 Actions 页面触发
+      - 'v*'
+  workflow_dispatch:
 
 permissions:
-  contents: write # 需要写权限来创建 Release
+  contents: write
 
 jobs:
   build-and-release:
@@ -20,7 +20,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17' # 按你的项目需要修改
+          java-version: '17'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -28,14 +28,13 @@ jobs:
       - name: Build with Gradle
         run: |
           chmod +x gradlew
-          ./gradlew jar # 或 assemble，按你的任务名修改
+          ./gradlew shadowJar
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
             build/libs/*.jar
-            # 如果有多个产物，继续在这里添加路径
-          generate_release_notes: true # 自动生成 Release Notes
+          generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
