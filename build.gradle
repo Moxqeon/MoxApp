@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.github.Moxqeon"
-version = "v1.0.3"
+version = "1.0.4"
 
 repositories {
     maven {
@@ -27,7 +27,7 @@ dependencies {
     compileOnly("org.jetbrains:annotations:26.1.0")
     api("ch.qos.logback:logback-core:1.5.37")
     api("ch.qos.logback:logback-classic:1.5.37")
-    api("com.github.Moxqeon:MoxUtil:v1.0.8")
+    api("com.github.Moxqeon:MoxUtil:1.2.0")
     api("org.slf4j:slf4j-api:2.0.16")
     api("com.google.guava:guava:33.2.0-jre")
     api("com.google.code.gson:gson:2.10.1")
