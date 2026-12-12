@@ -28,7 +28,7 @@ jobs:
       - name: Build with Gradle
         run: |
           chmod +x gradlew
-          ./gradlew shadowJar
+          ./gradlew build shadowJar
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
