@@ -19,7 +19,7 @@ import java.nio.charset.StandardCharsets;
  * 构造时从插件的 {@code script.json} 中读取需要导入的脚本类映射，
  * 并通过 {@code importClass} 注册到脚本引擎，使插件能够在运行时动态执行脚本。
  */
-public class PluginProxyEngine extends ProxyEngine {
+public final class PluginProxyEngine extends ProxyEngine<String> {
 
     private final File scriptImports;
 
