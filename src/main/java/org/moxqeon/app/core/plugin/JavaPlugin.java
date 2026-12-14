@@ -2,6 +2,8 @@ package org.moxqeon.app.core.plugin;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import manifold.ext.props.rt.api.override;
+import manifold.ext.props.rt.api.val;
 import org.jetbrains.annotations.NotNull;
 import org.moxqeon.api.IOResult;
 import org.moxqeon.app.App;
@@ -32,10 +34,10 @@ import java.util.Timer;
 public abstract class JavaPlugin implements Plugin {
 
     private boolean enabled = false;
-    private final String name;
-    private final String version;
-    private final Logger logger;
-    private final File dataFolder;
+    @override @val String name;
+    @override @val String version;
+    @override @val Logger logger;
+    @override @val File dataFolder;
     protected final File configFile;
     private JsonObject config = new JsonObject();
     private Timer timer = new Timer();
@@ -50,22 +52,6 @@ public abstract class JavaPlugin implements Plugin {
 
     @Override public boolean isEnabled() {
         return enabled;
-    }
-
-    @Override @NotNull public String getName() {
-        return name;
-    }
-
-    @Override @NotNull public String getVersion() {
-        return version;
-    }
-
-    @Override @NotNull public Logger getLogger() {
-        return logger;
-    }
-
-    @Override @NotNull public File getDataFolder() {
-        return dataFolder;
     }
 
     @Override @NotNull public JsonObject getConfig() {
