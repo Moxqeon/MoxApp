@@ -24,7 +24,7 @@ public final class PluginProxyEngine extends ProxyEngine<String> {
     private final File scriptImports;
 
     public PluginProxyEngine(@NotNull Plugin plugin) {
-        super();
+        super(plugin.getClass());
         this.scriptImports = FileUtil.subFile(plugin.getDataFolder(), "script.json");
         if (!scriptImports.exists())
             FileUtil.writeResource(scriptImports, plugin.getClass().getClassLoader(), "script.json", StandardCharsets.UTF_8);
