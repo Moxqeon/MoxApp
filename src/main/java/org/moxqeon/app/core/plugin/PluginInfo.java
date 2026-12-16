@@ -2,6 +2,7 @@ package org.moxqeon.app.core.plugin;
 
 import com.google.gson.annotations.SerializedName;
 import manifold.ext.props.rt.api.val;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,10 +15,28 @@ import java.util.List;
  */
 public class PluginInfo {
     @SerializedName("main")
-    @val String mainClass = "";
-    @val String name = "";
-    @val String version = "";
+    private String mainClass = "";
+    private String name = "";
+    private String version = "";
     @SerializedName("dependsOn")
-    @val List<String> dependencies = new ArrayList<>();
+    private List<String> dependencies = new ArrayList<>();
+    @NotNull
+    public String getMainClass() {
+        return mainClass;
+    }
 
+    @NotNull
+    public String getName() {
+        return name;
+    }
+
+    @NotNull
+    public String getVersion() {
+        return version;
+    }
+
+    @NotNull
+    public List<String> getDependencies() {
+        return dependencies;
+    }
 }
