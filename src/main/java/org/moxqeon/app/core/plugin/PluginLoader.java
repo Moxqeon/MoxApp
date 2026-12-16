@@ -1,6 +1,7 @@
 package org.moxqeon.app.core.plugin;
 
 import com.google.common.base.Preconditions;
+import manifold.ext.props.rt.api.val;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.moxqeon.app.App;
@@ -24,9 +25,9 @@ import java.net.MalformedURLException;
  */
 public class PluginLoader {
 
-    private final Class<? extends JavaPlugin> pluginMainClass;
-    private final PluginClassLoader pluginClassLoader;
-    private final PluginManagerImpl pluginManager;
+    @val Class<? extends JavaPlugin> pluginMainClass;
+    @val PluginClassLoader pluginClassLoader;
+    @val PluginManagerImpl pluginManager;
     private JavaPlugin plugin;
 
     public PluginLoader(@NotNull File jarFile, @NotNull PluginManagerImpl pluginManager) {
@@ -46,22 +47,6 @@ public class PluginLoader {
             throw new RuntimeException(e);
         }
     }
-
-    @NotNull
-    public Class<? extends JavaPlugin> getPluginMainClass() {
-        return pluginMainClass;
-    }
-
-    @NotNull
-    public PluginClassLoader getPluginClassLoader() {
-        return pluginClassLoader;
-    }
-
-    @NotNull
-    public PluginManagerImpl getPluginManager() {
-        return pluginManager;
-    }
-
     @Nullable
     public JavaPlugin getPlugin() {
         return plugin;

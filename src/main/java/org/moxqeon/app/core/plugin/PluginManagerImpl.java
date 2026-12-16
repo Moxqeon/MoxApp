@@ -10,6 +10,7 @@ import org.moxqeon.app.api.event.Listener;
 import org.moxqeon.app.api.plugin.Plugin;
 import org.moxqeon.app.api.plugin.PluginManager;
 import org.moxqeon.util.FileUtil;
+import org.moxqeon.util.JsonUtil;
 
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
@@ -98,7 +99,7 @@ public class PluginManagerImpl implements PluginManager {
         for (String pluginName : pluginLoadIndex) {
             PluginLoader pluginLoader = loaderMap.get(pluginName);
             pluginLoader.init().enable();
-            classPluginMap.put(pluginLoader.getPluginMainClass(), pluginLoader.getPlugin());
+            classPluginMap.put(pluginLoader.pluginMainClass, pluginLoader.getPlugin());
         }
         App.LOGGER.info("插件加载完成");
     }
