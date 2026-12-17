@@ -28,7 +28,5 @@ public interface PluginManager {
     @Nullable
     Plugin getPlugin(@NotNull Class<? extends Plugin> pluginClass);
 
-    void registerEventListener(@NotNull Plugin plugin, @NotNull Listener listener);
 
-    void callEvent(@NotNull Event event);
 }

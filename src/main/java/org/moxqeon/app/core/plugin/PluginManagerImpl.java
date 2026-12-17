@@ -32,7 +32,6 @@ import java.util.concurrent.ConcurrentHashMap;
  *   <li>预加载（{@link #preloadPlugins()}）与正式加载（{@link #loadPlugins()}）插件；</li>
  *   <li>维护插件加载索引并按依赖关系排序；</li>
  *   <li>管理插件实例、类加载器与名称之间的映射；</li>
- *   <li>注册事件监听器并通过 {@link #callEvent(Event)} 分发事件。</li>
  * </ul>
  */
 public class PluginManagerImpl implements PluginManager {
@@ -42,8 +41,7 @@ public class PluginManagerImpl implements PluginManager {
     private final Map<Class<? extends Plugin>, Plugin> classPluginMap = new ConcurrentHashMap<>();
     private final MainPluginClassLoader mainPluginClassLoader = new MainPluginClassLoader();
     private final List<String> pluginLoadIndex = new ArrayList<>();
-    private final Map<Class<? extends Event>, Map<Plugin, Set<RegisteredHandler>>> handlerMap =
-            new ConcurrentHashMap<>();
+
 
     @NotNull
     public File getPluginDir() {
@@ -73,11 +71,11 @@ public class PluginManagerImpl implements PluginManager {
         //重新排列插件加载顺序
         for (String pluginName : new ArrayList<>(pluginLoadIndex)) {
             PluginInfo pluginInfo = loaderMap.get(pluginName).getPluginClassLoader().getPluginInfo();
-            if (pluginInfo.dependencies.isEmpty()) {
+            if (pluginInfo.getDependencies().isEmpty()) {
                 pluginLoadIndex.remove(pluginName);
                 pluginLoadIndex.add(0, pluginName);
             } else {
-                List<String> checkList = pluginInfo.dependencies;
+                List<String> checkList = pluginInfo.getDependencies();
                 if (pluginLoadIndex.size() > 1) {
                     pluginLoadIndex.remove(pluginName);
                     for (int i = 0; i < pluginLoadIndex.size(); i++) {
@@ -127,47 +125,8 @@ public class PluginManagerImpl implements PluginManager {
         return classPluginMap.get(pluginClass);
     }
 
-    @Override
-    public void registerEventListener(@NotNull Plugin plugin, @NotNull Listener listener) {
-        for (Method method : listener.getClass().getDeclaredMethods()) {
-            EventHandler handlerAnnotation = method.getAnnotation(EventHandler.class);
-            if (handlerAnnotation != null) {
-                RegisteredHandler handler = new RegisteredHandler(listener, method);
-                Class<? extends Event> eventClass = handler.getEventClass();
-                Map<Plugin, Set<RegisteredHandler>> pluginHandlerMap = handlerMap.computeIfAbsent(eventClass, k -> new ConcurrentHashMap<>());
-                if (!pluginHandlerMap.containsKey(plugin)) {
-                    pluginHandlerMap.put(plugin, Sets.newConcurrentHashSet());
-                }
-                pluginHandlerMap.get(plugin).add(handler);
-            }
-        }
-    }
 
-    @Override
-    public void callEvent(@NotNull Event event) {
-        for (Class<? extends Event> clazz : handlerMap.keySet()) {
-            if (clazz == event.getClass() || clazz.isAssignableFrom(event.getClass())) {
-                Map<Plugin, Set<RegisteredHandler>> pluginHandlerMap = handlerMap.get(clazz);
-                if (pluginHandlerMap != null) {
-                    for (Set<RegisteredHandler> pluginHandlers : pluginHandlerMap.values()) {
-                        for (RegisteredHandler handler : pluginHandlers) {
-                            handler.handle(event);
-                        }
-                    }
-                }
-            }
-        }
-    }
 
-    // ──────────────────── MainPluginClassLoader ────────────────────
-
-    /**
-     * 全局桥接 ClassLoader，父加载器为系统 ClassLoader。
-     * <p>
-     * 类加载顺序：
-     *   ① super.loadClass  — 标准父委托（系统 ClassLoader → Java核心 + 主程序所有类）
-     *   ② 跨插件查找        — 遍历所有已注册 PluginClassLoader 的 findClass
-     */
     public static class MainPluginClassLoader extends URLClassLoader {
 
         private final Map<String, PluginClassLoader> pluginClassLoaders = new ConcurrentHashMap<>();
@@ -204,38 +163,6 @@ public class PluginManagerImpl implements PluginManager {
 
         public void remove(@NotNull PluginClassLoader pluginClassLoader) {
             pluginClassLoaders.remove(pluginClassLoader.getPluginInfo().name);
-        }
-    }
-
-    // ──────────────────── 事件处理器 ────────────────────
-
-    /**
-     * 已注册的事件处理器，封装监听器实例及其对应的事件处理方法。
-     */
-    private static class RegisteredHandler {
-
-        private final Listener listener;
-        private final Method method;
-        private final Class<? extends Event> eventClass;
-
-        public RegisteredHandler(@NotNull Listener listener, @NotNull Method method) {
-            this.listener = listener;
-            this.method = method;
-            this.eventClass = method.getParameterTypes()[0].asSubclass(Event.class);
-            method.setAccessible(true);
-        }
-
-        @NotNull
-        public Class<? extends Event> getEventClass() {
-            return eventClass;
-        }
-
-        public void handle(@NotNull Event event) {
-            try {
-                method.invoke(listener, event);
-            } catch (InvocationTargetException | IllegalAccessException e) {
-                App.LOGGER.error(e.getClass().getSimpleName(), e);
-            }
         }
     }
 }
