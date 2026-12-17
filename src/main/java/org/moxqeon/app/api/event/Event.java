@@ -1,7 +1,6 @@
 package org.moxqeon.app.api.event;
 
 import manifold.ext.props.rt.api.val;
-import org.jetbrains.annotations.NotNull;
 import org.moxqeon.app.App;
 
 /**
@@ -19,6 +18,6 @@ public abstract class Event {
     }
 
     public void callEvent() {
-        App.pluginManager.callEvent(this);
+        App.EVENT_MANAGER.callEvent(this);
     }
 }
